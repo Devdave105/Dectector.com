@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChainGuard — Web3 Wallet Risk Analyzer</title>
+  <meta name="description" content="Real-time blockchain wallet risk analysis across Ethereum, BNB Chain, and Polygon. Powered by live on-chain data." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="ChainGuard home">
+        <span class="brand-shield" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <polyline points="9 12 11 14 15 10"/>
+          </svg>
+        </span>
+        <span class="brand-name">ChainGuard</span>
+        <span class="brand-tag">v3</span>
+      </a>
+
+      <div class="header-right">
+        <div class="live-pill" aria-label="Live blockchain data">
+          <span class="live-dot"></span>
+          <span>Live Data</span>
+        </div>
+        <button class="btn-backtop" id="backToTopBtn" aria-label="Back to top" title="Back to top">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <polyline points="18 15 12 9 6 15"/>
+          </svg>
+          <span>Top</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== HERO / INPUT ===== -->
+  <section class="hero" id="heroSection">
+    <div class="hero-canvas" aria-hidden="true">
+      <div class="hero-grid"></div>
+      <div class="hero-blob blob-1"></div>
+      <div class="hero-blob blob-2"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow" data-reveal>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        Blockchain Forensics Engine
+      </div>
+
+      <h1 class="hero-heading" data-reveal data-reveal-delay="1">
+        Analyze Any Wallet.<br/>
+        <span class="heading-accent">Expose the Risk.</span>
+      </h1>
+
+      <p class="hero-desc" data-reveal data-reveal-delay="2">
+        ChainGuard pulls live transaction records from Ethereum, BNB Chain, and Polygon to compute a forensic risk score — no signup, no tracking.
+      </p>
+
+      <!-- INPUT CARD -->
+      <div class="input-card" data-reveal data-reveal-delay="3" id="inputCard">
+
+        <div class="input-row">
+          <!-- Network selector -->
+          <div class="field-block field-network">
+            <label class="field-label" for="networkSelect">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="2" y1="12" x2="22" y2="12"/>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+              Network
+            </label>
+            <div class="select-shell">
+              <select id="networkSelect" class="network-select">
+                <option value="ethereum">Ethereum</option>
+                <option value="bnb">BNB Chain</option>
+                <option value="polygon">Polygon</option>
+              </select>
+              <svg class="select-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Address input -->
+          <div class="field-block field-address">
+            <label class="field-label" for="walletInput">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                <line x1="1" y1="10" x2="23" y2="10"/>
+              </svg>
+              Wallet Address
+            </label>
+            <div class="address-shell">
+              <input
+                type="text"
+                id="walletInput"
+                class="address-input"
+                placeholder="0x..."
+                spellcheck="false"
+                autocomplete="off"
+                autocorrect="off"
+                aria-label="Enter wallet address"
+              />
+              <button class="btn-paste" id="pasteBtn" title="Paste from clipboard" aria-label="Paste from clipboard">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Analyze button -->
+        <button class="btn-analyze" id="analyzeBtn" aria-label="Start wallet analysis">
+          <span class="btn-analyze-inner" id="btnInnerDefault">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            Analyze Wallet
+          </span>
+          <span class="btn-analyze-inner btn-loading-inner" id="btnInnerLoading" hidden>
+            <span class="ring-spinner" aria-hidden="true"></span>
+            Fetching Chain Data
+          </span>
+        </button>
+
+        <p class="input-disclaimer">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          Queries Etherscan, BscScan, and Polygonscan APIs directly. No wallet data stored.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ERROR BANNER ===== -->
+  <div class="error-strip" id="errorStrip" hidden role="alert" aria-live="assertive">
+    <div class="error-strip-inner">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="8" x2="12" y2="12"/>
+        <line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+      <span id="errorText">An error occurred.</span>
+      <button id="errorDismiss" aria-label="Dismiss error">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== RESULTS SECTION ===== -->
+  <section class="results-section" id="resultsSection" hidden>
+    <div class="results-container">
+
+      <!-- WALLET IDENTITY BAR -->
+      <div class="wallet-identity-bar" id="walletBar">
+        <div class="wib-left">
+          <div class="wallet-avatar" id="walletAvatar" aria-hidden="true"></div>
+          <div class="wallet-identity-meta">
+            <div class="wim-top">
+              <span class="wallet-address-text mono" id="walletAddressText">—</span>
+              <button class="btn-sm btn-copy" id="copyBtn" aria-label="Copy wallet address">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span id="copyLabel">Copy</span>
+              </button>
+              <a class="btn-sm btn-explorer" id="explorerLink" href="#" target="_blank" rel="noopener noreferrer" aria-label="View on block explorer">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                  <polyline points="15 3 21 3 21 9"/>
+                  <line x1="10" y1="14" x2="21" y2="3"/>
+                </svg>
+                Explorer
+              </a>
+            </div>
+            <div class="network-pill" id="networkPill">
+              <span class="net-orb" id="netOrb"></span>
+              <span id="networkPillLabel">Ethereum</span>
+            </div>
+          </div>
+        </div>
+        <button class="btn-new-analysis" id="reanalyzeBtn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <polyline points="1 4 1 10 7 10"/>
+            <path d="M3.51 15a9 9 0 1 0 .49-4.49"/>
+          </svg>
+          New Analysis
+        </button>
+      </div>
+
+      <!-- DASHBOARD GRID -->
+      <div class="dashboard-grid">
+
+        <!-- LEFT: RISK SCORE PANEL -->
+        <div class="panel risk-score-panel">
+          <div class="panel-header">
+            <div class="panel-icon-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="panel-title">Risk Score</h2>
+              <p class="panel-subtitle">Composite forensic index</p>
+            </div>
+          </div>
+
+          <!-- Score Meter Bar -->
+          <div class="score-meter-wrap" aria-label="Risk score meter">
+            <div class="score-meter-labels">
+              <span>Safe</span>
+              <span>Moderate</span>
+              <span>High Risk</span>
+            </div>
+            <div class="score-meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="meterTrackAria">
+              <div class="score-meter-fill" id="scoreMeterFill"></div>
+              <div class="score-meter-thumb" id="scoreMeterThumb"></div>
+            </div>
+            <div class="score-meter-bottom">
+              <div class="score-number-group">
+                <span class="score-number" id="scoreNumber">0</span>
+                <span class="score-slash">/</span>
+                <span class="score-denom">100</span>
+              </div>
+              <span class="score-verdict-badge" id="scoreVerdictBadge">Pending</span>
+            </div>
+            <p class="score-caption">Overall Risk Probability Score</p>
+          </div>
+
+          <!-- Breakdown -->
+          <div class="score-breakdown" id="scoreBreakdown">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+
+        <!-- RIGHT: METRIC CARDS -->
+        <div class="metrics-stack">
+
+          <div class="metric-card" id="mcTxCount">
+            <div class="mc-icon-wrap mc-blue">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+              </svg>
+            </div>
+            <div class="mc-content">
+              <p class="mc-label">Transaction Count</p>
+              <p class="mc-value" id="mcTxCountVal">—</p>
+              <p class="mc-sub" id="mcTxCountSub">—</p>
+            </div>
+            <div class="mc-flag mc-flag-amber" id="flagHighFreq" hidden>HIGH FREQ</div>
+          </div>
+
+          <div class="metric-card" id="mcLastActivity">
+            <div class="mc-icon-wrap mc-green">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <div class="mc-content">
+              <p class="mc-label">Last Activity</p>
+              <p class="mc-value" id="mcLastActVal">—</p>
+              <p class="mc-sub" id="mcLastActSub">—</p>
+            </div>
+          </div>
+
+          <div class="metric-card" id="mcSuspContracts">
+            <div class="mc-icon-wrap mc-amber">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="12" y1="18" x2="12" y2="12"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+            </div>
+            <div class="mc-content">
+              <p class="mc-label">Suspicious Contracts</p>
+              <p class="mc-value" id="mcSuspVal">—</p>
+              <p class="mc-sub" id="mcSuspSub">—</p>
+            </div>
+            <div class="mc-flag mc-flag-red" id="flagSusp" hidden>FLAGGED</div>
+          </div>
+
+          <div class="metric-card" id="mcWhaleTx">
+            <div class="mc-icon-wrap mc-red">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="12" y1="1" x2="12" y2="23"/>
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+              </svg>
+            </div>
+            <div class="mc-content">
+              <p class="mc-label">Whale Transactions</p>
+              <p class="mc-value" id="mcWhaleVal">—</p>
+              <p class="mc-sub" id="mcWhaleSub">—</p>
+            </div>
+            <div class="mc-flag mc-flag-amber" id="flagWhale" hidden>LARGE</div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- TRANSACTION TABLE -->
+      <div class="panel tx-table-panel">
+        <div class="panel-header">
+          <div class="panel-icon-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="8" y1="6" x2="21" y2="6"/>
+              <line x1="8" y1="12" x2="21" y2="12"/>
+              <line x1="8" y1="18" x2="21" y2="18"/>
+              <line x1="3" y1="6" x2="3.01" y2="6"/>
+              <line x1="3" y1="12" x2="3.01" y2="12"/>
+              <line x1="3" y1="18" x2="3.01" y2="18"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="panel-title">Recent Transactions</h2>
+            <p class="panel-subtitle" id="txTableSub">Fetched from chain</p>
+          </div>
+          <div class="tx-count-badge" id="txCountBadge">0</div>
+        </div>
+
+        <div class="table-scroll-wrap">
+          <table class="tx-table" aria-label="Transaction history">
+            <thead>
+              <tr>
+                <th>Hash</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Value</th>
+                <th>Age</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="txTableBody">
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-shield" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <polyline points="9 12 11 14 15 10"/>
+          </svg>
+        </span>
+        <span class="brand-name">ChainGuard</span>
+      </div>
+
+      <div class="footer-auth-badge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        This application performs real blockchain analysis using live network data.
+      </div>
+
+      <div class="footer-right">
+        <p class="footer-dev">Developed by <strong>David Akpan</strong></p>
+        <a href="#top" class="footer-top-link">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <polyline points="18 15 12 9 6 15"/>
+          </svg>
+          Back to Top
+        </a>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>Powered by Etherscan, BscScan, and Polygonscan APIs</span>
+      <span>ChainGuard — Real Blockchain Intelligence</span>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
